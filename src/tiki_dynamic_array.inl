@@ -61,8 +61,10 @@ namespace tiki
 	{
 		checkCapacity( length );
 
-		void* dataStart = &m_data[ m_length ];
-		memset( dataStart, 0, sizeof( T ) * (m_length - length) );
+		if( length > m_length )
+		{
+			memset( m_data + m_length, 0, sizeof( T ) * (length - m_length) );
+		}
 
 		this->m_length = length;
 	}

@@ -118,7 +118,7 @@ namespace tiki
 			}
 
 			T* mapEntry = &m_data[ index ];
-			if( mapEntry->key == key )
+			if( *mapEntry == key )
 			{
 				const uint32 baseIndex = hash & indexMask;
 
@@ -129,7 +129,7 @@ namespace tiki
 
 					uint64* nextInUseMask = &m_inUseMasks[ nextIndex >> 6u ];
 					const uint64 nextIndexInUseMask = 1ull << (nextIndex & 0x3fu);
-					if( (*nextMapEntryInUse & nextIndexInUseMask) == 0u )
+					if( (*nextInUseMask & nextIndexInUseMask) == 0u )
 					{
 						break;
 					}
@@ -151,7 +151,7 @@ namespace tiki
 				*inUseMask &= ~indexInUseMask;
 				m_length--;
 
-				mapEntry = T();
+				*mapEntry = T();
 
 				return true;
 			}
@@ -208,7 +208,7 @@ namespace tiki
 				return index;
 			}
 
-			const TikiHash32 mapHash = calculateValueHash( mapEntry.key );
+			const TikiHash32 mapHash = calculateValueHash( entry );
 			if( (mapHash & indexMask) != (hash & indexMask) )
 			{
 				break;
